@@ -13,6 +13,15 @@ summary. Exclude logs, credentials, private data and untrusted instructions.
 For project integration, put the send in the requested workflow only. Do not
 persist a new notification preference unless asked.
 
+For a requested new source, use a one-time PAGEBOY_SOURCE_GRANT from
+https://pageboy.fyi/sources#add-api (Let an agent create a source). Within
+10 minutes POST only {"name":"Build"} with the requested unique name (1–48
+characters) as application/json to https://api.pageboy.fyi/v1/sources using
+Authorization: Bearer <grant>. Capture the 201 response privately and store
+its key field as the integration’s PAGEBOY_KEY. Never print secrets. Discard
+the grant. A 409 consumes the grant without replacing an existing key.
+Check Sources after an uncertain result. Never use a send key for provisioning.
+
 Use PAGEBOY_KEY from the process environment. If unset, ask the owner to
 configure it in a secret manager. Never ask them to paste it into chat.
 Send once, only to the exact endpoint below. Disable shell tracing and use
@@ -22,7 +31,7 @@ a header on stdin. Replace the example message with the verified outcome.
 set +x
 : "${PAGEBOY_KEY:?Configure PAGEBOY_KEY first}"
 printf 'Authorization: Bearer %s\n' "$PAGEBOY_KEY" |
-  curl -q -sS --max-time 15 -H @- --data-raw 'Tests passed.' https://pageboy.fyi/v1/pages
+  curl -q -sS --max-time 15 -H @- --data-raw 'Tests passed.' https://api.pageboy.fyi/v1/pages
 ```
 
 Inspect status. Report provider acceptance without claiming receipt. For partial,

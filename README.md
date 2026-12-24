@@ -36,3 +36,5 @@ Add this to AGENTS.md for Codex or CLAUDE.md for Claude Code.
 To uninstall, remove the copied pageboy directory and the optional instruction,
 then start a fresh session. Remove any installed workflow steps separately.
 Revoke the source to invalidate its credential.
+
+Pageboy is made by [Four Boston](https://fourboston.com).
