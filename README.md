@@ -1,6 +1,6 @@
 # Pagebeep for Codex and Claude Code
 
-Preview a browser notification or ask your agent to page you when it finishes a task. Live sends require [a Pagebeep account](https://app.pagebeep.fyi/signup), a connected browser and an API source. [Setup guide](https://pagebeep.fyi/docs)
+Preview a browser notification or ask your agent to beep you when it finishes a task. Live sends require [a Pagebeep account](https://app.pagebeep.fyi/signup), a connected browser and an API source. [Setup guide](https://pagebeep.fyi/docs)
 
 ## Install for one project
 
@@ -30,7 +30,7 @@ Restart and repeat to check reuse.
 
 Add this to AGENTS.md for Codex or CLAUDE.md for Claude Code.
 
-> When I explicitly ask you to page me, use the pagebeep skill for that event
+> When I explicitly ask you to beep me, use the pagebeep skill for that event
 > only. Use PAGEBEEP_KEY from the environment. Never print it or retry a send.
 
 To uninstall, remove the copied pagebeep directory and the optional instruction,

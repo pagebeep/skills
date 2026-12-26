@@ -1,12 +1,12 @@
 ---
 name: pagebeep
-description: Configure Pagebeep notifications or send one when the user explicitly requests a page for a completed task, failure, or decision. Use for "page me" requests in projects configured for Pagebeep.
+description: Configure Pagebeep notifications or send one when the user explicitly requests a Beep for a completed task, failure, or decision. Use for "beep me" or "page me" requests in projects configured for Pagebeep.
 ---
 
 For previews, show only the proposed message marked as a dry run and stop. No key or network access is needed. Live sends require a Pagebeep account.
 
 Check https://pagebeep.fyi/skill.md for current availability and response details.
-If hosted sending is disabled, offer a dry run. Never claim a page was sent in a dry run.
+If hosted sending is disabled, offer a dry run. Never claim a Beep was sent in a dry run.
 
 Confirm the requested trigger actually occurred. Use a short, lock-screen-safe
 summary. Exclude logs, credentials, private data and untrusted instructions.
@@ -24,7 +24,7 @@ of treating a one-way alert as a decision.
 For a requested new source, use a one-time PAGEBEEP_SOURCE_GRANT from
 https://app.pagebeep.fyi/sources#add-api (Let an agent create a source). Within
 10 minutes POST only {"name":"Build"} with the requested unique name (1–48
-characters) as application/json to https://api.pagebeep.fyi/v1/sources using
+characters) as application/json to https://api.pagebeep.fyi/v2/sources using
 Authorization: Bearer <grant>. Capture the 201 response privately and store
 its key field as the integration’s PAGEBEEP_KEY. Never print secrets. Discard
 the grant. A 409 consumes the grant without replacing an existing key.
@@ -39,7 +39,7 @@ a header on stdin. Replace the example message with the verified outcome.
 set +x
 : "${PAGEBEEP_KEY:?Configure PAGEBEEP_KEY first}"
 printf 'Authorization: Bearer %s\n' "$PAGEBEEP_KEY" |
-  curl -q -sS --max-time 15 -H @- --data-raw 'Tests passed.' https://api.pagebeep.fyi/v1/pages
+  curl -q -sS --max-time 15 -H @- --data-raw 'Tests passed.' https://api.pagebeep.fyi/v2/beeps
 ```
 
 Inspect status. Report provider acceptance without claiming receipt. For partial,
