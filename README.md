@@ -38,3 +38,5 @@ then start a fresh session. Remove any installed workflow steps separately.
 Revoke the source to invalidate its credential.
 
 Pagebeep is made by [Four Boston](https://fourboston.com).
+
+For a scheduled Beep, try “Remind me every Friday at 4 PM in New York to submit my report.” The skill checks the schedule and uses API v2 or the reminder tools in MCP 0.3.0. [Reminder guide](https://pagebeep.fyi/docs/api#reminders)
